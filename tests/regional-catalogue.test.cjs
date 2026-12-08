@@ -24,7 +24,9 @@ test('personally bought labels follow exact spreadsheet listing matches and pres
 test('Hoodies cleanup changes only that membership and preserves every product and other category',async()=>{
  const res=response();await handler({method:'GET'},res);
  const {deduplicateProducts}=require('../lib/deduplicate-products');
- const original=deduplicateProducts(require('../data/catalogue.json').items);
+ const removed=new Set(require('../data/removed-weidian-listings.json'));
+ const {weidianId}=require('../lib/weidian-images');
+ const original=deduplicateProducts(require('../data/catalogue.json').items).filter(item=>!removed.has(weidianId(item.link)));
  const allowed=new Set(require('../data/hoodie-products.json'));
  assert.equal(res.data.items.length,original.length+3+require('../data/womens-source-finds.json').length+require('../data/manual-finds.json').length+require('../data/lulu-source-finds.json').length);
  for(const before of original){
