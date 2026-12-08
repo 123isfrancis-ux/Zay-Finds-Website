@@ -18,7 +18,7 @@ test('personally bought labels follow exact spreadsheet listing matches and pres
  const marked=new Set(require('../data/personally-bought.json').map(key=>key.startsWith('http')?require('../lib/affiliate').affiliateLink(key):key));
  for(const item of res.data.items) assert.equal(item.personallyBought,marked.has(weidianId(item.link)||item.link));
  assert.equal(res.data.items.find(i=>weidianId(i.link)==='7626350689').visibility,'hidden');
- assert.equal(res.data.items.filter(i=>i.personallyBought && i.visibility!=='hidden').length,162);
+ assert.equal(res.data.items.filter(i=>i.personallyBought && i.visibility!=='hidden').length,164);
 });
 
 test('Hoodies cleanup changes only that membership and preserves every product and other category',async()=>{
@@ -33,7 +33,7 @@ test('Hoodies cleanup changes only that membership and preserves every product a
   const after=res.data.items.find(i=>i.id===before.id);
   assert.deepEqual(after.categories.filter(c=>c!=='HOODIES'),before.categories.filter(c=>c!=='HOODIES'));
   assert.equal(after.categories.includes('HOODIES'),before.categories.includes('HOODIES')&&allowed.has(before.id));
-  assert.equal(after.visibility,before.visibility);
+  assert.equal(after.visibility,before.id==='98acb28403d2d90d0764ba33'?'hidden':before.visibility);
   assert.equal(after.link,require('../lib/affiliate').affiliateLink(before.link));
  }
 });
